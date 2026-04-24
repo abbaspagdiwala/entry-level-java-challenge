@@ -52,3 +52,41 @@ To format code according to style guidelines, you can run **spotlessApply** task
 
 The spotless plugin will also execute check-and-validation tasks as part of the gradle **build** task.
 `./gradlew build`
+
+## Implementation Overview
+
+This project implements a REST API for managing employee data using Spring Boot.
+The API acts as a bridge between the existing employee system and the Employees-R-US platform.
+
+## Endpoints Implemented
+
+- **GET /api/v1/employee**  
+  Returns all employees
+- **GET /api/v1/employee/{uuid}**
+  Returns employee by UUID (404 if not found)
+- **POST /api/v1/employee**
+  Creates a new employee with basic validation
+## Design Approach
+- Used Controller–Service architecture
+- Controller handles API requests
+- Service layer handles business logic and data
+- Implemented Employee interface with EmployeeImpl class
+  to follow abstraction and clean design
+- Used in-memory ArrayList instead of database
+- Returned a copy of the list to prevent external modification
+## Assumptions
+- No database required
+- UUID generated for new employees
+- Basic validation only
+
+## How to Run
+
+```bash
+./gradlew build
+./gradlew bootRun
+```
+## Access
+
+```
+http://localhost:8080/api/v1/employee
+```
